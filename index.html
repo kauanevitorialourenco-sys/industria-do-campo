@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Agro Forte - Futuro Sustentável</title>
+
+<style>
+body{
+margin:0;
+font-family:Arial;
+background:#f4f7f2;
+overflow-x:hidden;
+}
+
+/* CAPA */
+.capa{
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url("https://images.unsplash.com/photo-1500937386664-56d1dfef3854");
+background-size:cover;
+text-align:center;
+color:white;
+padding:100px 20px;
+}
+
+.capa h1{font-size:42px;}
+.mascote{font-size:22px;margin-top:10px;}
+
+button{
+padding:10px;
+background:#2e7d32;
+color:white;
+border:none;
+border-radius:6px;
+cursor:pointer;
+margin:5px;
+}
+
+/* MENU */
+nav{
+background:#1b5e20;
+text-align:center;
+padding:12px;
+position:sticky;
+top:0;
+z-index:10;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:10px;
+font-weight:bold;
+}
+
+/* SEÇÕES */
+section{
+max-width:900px;
+margin:auto;
+padding:40px;
+}
+
+h2{color:#2e7d32;}
+
+/* QUIZ */
+.quiz-box{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+/* JOGO */
+#folha{
+font-size:70px;
+cursor:pointer;
+text-align:center;
+margin:20px;
+}
+
+/* CERTIFICADO */
+#certificado{
+display:none;
+background:white;
+padding:30px;
+border:3px solid #2e7d32;
+text-align:center;
+margin-top:20px;
+}
+
+/* VITÓRIA */
+#vitoria{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.8);
+color:white;
+text-align:center;
+padding-top:150px;
+font-size:30px;
+z-index:999;
+}
+
+/* FOLHAS CAINDO */
+.folha{
+position:fixed;
+top:-50px;
+font-size:25px;
+animation: cair linear infinite;
+opacity:0.7;
+}
+
+@keyframes cair{
+to{transform:translateY(110vh) rotate(360deg);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ÁUDIO -->
+<audio id="audio" loop>
+<source src="https://www.soundjay.com/nature/sounds/farm-ambience-1.mp3">
+</audio>
+
+<button onclick="document.getElementById('audio').play()">
+🎵 Ativar som da fazenda
+</button>
+
+<!-- CAPA -->
+<div class="capa">
+<h1>🌱 Agro Forte, Futuro Sustentável</h1>
+<p>"Produzir hoje, preservar amanhã"</p>
+<div class="mascote">🐮🌱 Agrozinho</div>
+</div>
+
+<!-- MENU -->
+<nav>
+<a href="#agro">Agro</a>
+<a href="#faep">FAEP</a>
+<a href="#quiz">Quiz</a>
+<a href="#jogo">Jogo</a>
+</nav>
+
+<!-- AGRONEGÓCIO -->
+<section>
+<h2>🌾 Agronegócio</h2>
+<p>O agronegócio é essencial para produção de alimentos e economia do Brasil.</p>
+</section>
+
+<!-- FAEP -->
+<section id="faep">
+<h2>🚜 FAEP</h2>
+<p>A FAEP apoia produtores rurais com cursos, tecnologia e sustentabilidade.</p>
+<p>Promove conservação do solo, água e modernização do campo.</p>
+</section>
+
+<!-- QUIZ -->
+<section id="quiz">
+<h2>🧠 Quiz</h2>
+
+<div class="quiz-box">
+<p id="pergunta"></p>
+<div id="opcoes"></div>
+<p id="resultado"></p>
+</div>
+
+<div id="certificado">
+<h2>🏆 Certificado</h2>
+<p>Parabéns! Você concluiu o quiz do Agro Sustentável.</p>
+</div>
+</section>
+
+<!-- JOGO -->
+<section id="jogo">
+<h2>🎮 Jogo</h2>
+
+<p>Clique na folha 🍃</p>
+<div id="folha">🍃</div>
+<p>Pontos: <span id="pontos">0</span></p>
+</section>
+
+<!-- VITÓRIA -->
+<div id="vitoria">
+🏆 VOCÊ VENCEU! 🏆
+<p>Você ajudou o Agro Sustentável!</p>
+</div>
+
+<script>
+
+/* ===== FOLHAS CAINDO ===== */
+function criarFolha(){
+let f=document.createElement("div");
+f.classList.add("folha");
+f.innerHTML="🍃";
+f.style.left=Math.random()*100+"vw";
+f.style.animationDuration=(Math.random()*5+3)+"s";
+document.body.appendChild(f);
+
+setTimeout(()=>f.remove(),8000);
+}
+setInterval(criarFolha,400);
+
+/* ===== QUIZ ===== */
+const perguntas=[
+{
+q:"O que é a FAEP?",
+o:["Produtores rurais","Fábrica","Loja"],
+c:0
+},
+{
+q:"Sustentabilidade é:",
+o:["Destruir","Preservar","Poluir"],
+c:1
+},
+{
+q:"Agro serve para:",
+o:["Alimentos","Lixo","Nada"],
+c:0
+}
+];
+
+let atual=0;
+
+function mostrar(){
+let p=document.getElementById("pergunta");
+let o=document.getElementById("opcoes");
+
+p.innerText=perguntas[atual].q;
+o.innerHTML="";
+
+perguntas[atual].o.forEach((v,i)=>{
+let b=document.createElement("button");
+b.innerText=v;
+
+b.onclick=()=>{
+
+if(i===perguntas[atual].c){
+document.getElementById("resultado").innerText="✔ Correto!";
+}else{
+document.getElementById("resultado").innerText="❌ Errado!";
+}
+
+setTimeout(()=>{
+atual++;
+
+if(atual<perguntas.length){
+mostrar();
+}else{
+document.getElementById("certificado").style.display="block";
+document.getElementById("vitoria").style.display="block";
+}
+},1000);
+
+};
+
+o.appendChild(b);
+});
+}
+
+mostrar();
+
+/* ===== JOGO ===== */
+let pontos=0;
+
+document.getElementById("folha").onclick=function(){
+pontos++;
+document.getElementById("pontos").innerText=pontos;
+
+if(pontos>=10){
+document.getElementById("vitoria").style.display="block";
+}
+};
+
+</script>
+
+</body>
+</html>
